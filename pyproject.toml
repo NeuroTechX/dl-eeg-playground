@@ -38,7 +38,7 @@ neuroai = [
 ]
 # The audit layer — the playground's differentiator.
 audit = [
-    "fmscope @ git+https://github.com/Jimmy110101013/fmscope",  # identity-trap audit (arXiv:2606.06647)
+    "fmscope @ git+https://github.com/Jimmy110101013/fmscope@09885016a00db6c7de0074304c455c50685100c9",  # identity-trap audit (arXiv:2606.06647)
     "emeg-fm @ git+https://github.com/m9h/emeg-fm",             # WeightWatcher α / TopK SAE analysis
     "weightwatcher>=0.7.5",
 ]

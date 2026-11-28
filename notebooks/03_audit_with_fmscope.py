@@ -19,7 +19,7 @@
 #    whitening collapse `subject_frac` toward the chance null!
 
 # %%
-# %pip install "fmscope @ git+https://github.com/Jimmy110101013/fmscope" pyriemann moabb
+# %pip install "fmscope @ git+https://github.com/Jimmy110101013/fmscope@09885016a00db6c7de0074304c455c50685100c9" pyriemann moabb
 
 # %% [markdown]
 # ## Part 1 — Catching injected identity leakage on synthetic data
