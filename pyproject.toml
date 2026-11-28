@@ -1,0 +1,79 @@
+[project]
+name = "dl-eeg-playground"
+version = "2026.0.0"
+description = "NeuroTechX's low-friction sandbox to train, benchmark, and AUDIT EEG foundation models."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Yannick Roy" },
+    { name = "Frédéric Simard" },
+    { name = "Morgan Hough" },
+    { name = "NeuroTechX Community" },
+]
+
+# Tier-1 (browser / laptop learning) core — kept compact so notebooks 00–05 run cleanly on CPU.
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "scikit-learn>=1.4",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "mne>=1.8",
+    "braindecode>=1.5",          # EEGNet/ShallowFBCSPNet + Interpolated* FM loaders
+    "huggingface-hub>=0.27",
+    "safetensors>=0.4.3",        # REQUIRED: braindecode FM from_pretrained() fails without it
+    "trackio>=0.2",              # HuggingFace local-first experiment tracking (wandb-compatible)
+    "jupytext>=1.16",            # notebooks-as-.py; `make notebooks` materialises .ipynb
+]
+
+[project.optional-dependencies]
+# Meta FAIR NeuroAI stack (bumped to 0.4.0 matching the 2026 EEG/EMG Foundation Challenge).
+neuroai = [
+    "neuralfetch>=0.4.0",
+    "neuralset>=0.4.0",
+    "neuraltrain>=0.4.0",
+    "neuralbench>=0.4.0",
+    "lightning>=2.2",
+]
+# The audit layer — the playground's differentiator.
+audit = [
+    "fmscope @ git+https://github.com/Jimmy110101013/fmscope",  # identity-trap audit (arXiv:2606.06647)
+    "emeg-fm @ git+https://github.com/m9h/emeg-fm",             # WeightWatcher α / TopK SAE analysis
+    "weightwatcher>=0.7.5",
+]
+# Classical & geometric baselines (the bars every EEG-FM must clear).
+classical = [
+    "moabb>=1.1",
+    "pyriemann>=0.7",
+    "spdlearn>=0.1",
+]
+# Live demos / audited leaderboard HuggingFace Spaces.
+spaces = [
+    "gradio>=5.0",
+    "gradio-leaderboard>=0.0.14",
+    "pandas>=2.1",
+]
+dev = [
+    "ruff>=0.6",
+    "pytest>=8.0",
+    "nbformat>=5.10",
+    "pyriemann>=0.7",
+]
+
+[tool.jupytext]
+formats = "py:percent,ipynb"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["notebooks", "scripts"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["notebooks"]

@@ -1,0 +1,6 @@
+gradio>=5.0
+braindecode>=1.5
+mne>=1.8
+safetensors>=0.4.3
+torch
+numpy
