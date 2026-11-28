@@ -89,7 +89,7 @@ labels = (y_raw == y_raw[0]).astype(int)
 Xr = resample_to(X, sfreq_in=250.0, sfreq_out=LABRAM_SFREQ).astype("float32")
 # Note: FMScope `InMemoryCohort` expects each recording's `windows` to be 3D `(n_windows, C, T)`.
 cohort = InMemoryCohort(
-    [(int(s), int(l), w[np.newaxis, ...]) for s, l, w in zip(subj, labels, Xr)],
+    [(int(s), int(lbl), w[np.newaxis, ...]) for s, lbl, w in zip(subj, labels, Xr)],
     n_channels=len(BNCI_22_CHANNELS),
     sfreq=LABRAM_SFREQ,
 )

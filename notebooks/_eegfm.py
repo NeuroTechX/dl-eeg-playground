@@ -60,12 +60,20 @@ LABRAM_N_TIMES = 3000  # 15 s * 200 Hz
 
 
 def resample_to(x: np.ndarray, sfreq_in: float, sfreq_out: float = LABRAM_SFREQ) -> np.ndarray:
-    """Resample `(..., T)` along the last axis via MNE's polyphase resampler."""
+    """Resample `(..., T)` along the last axis via MNE's polyphase resampler (or SciPy fallback)."""
     if abs(sfreq_in - sfreq_out) < 1e-6:
         return np.asarray(x)
-    import mne
+    try:
+        import mne
 
-    return mne.filter.resample(np.asarray(x, dtype=np.float64), up=sfreq_out, down=sfreq_in, axis=-1)
+        return mne.filter.resample(np.asarray(x, dtype=np.float64), up=sfreq_out, down=sfreq_in, axis=-1)
+    except ImportError:
+        from math import gcd
+        from scipy.signal import resample_poly
+
+        up_i, down_i = int(round(sfreq_out)), int(round(sfreq_in))
+        g = gcd(up_i, down_i)
+        return resample_poly(np.asarray(x, dtype=np.float64), up_i // g, down_i // g, axis=-1)
 
 
 def fit_window(x: np.ndarray, n_times: int = LABRAM_N_TIMES) -> np.ndarray:

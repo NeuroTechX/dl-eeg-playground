@@ -11,7 +11,7 @@ import pytest
 
 from _eegfm import (
     BNCI_22_CHANNELS,
-     LABRAM_N_TIMES,
+    LABRAM_N_TIMES,
     MODELS,
     WEIGHTWATCHER_SUMMARY,
     CausalSessionRecenterer,
