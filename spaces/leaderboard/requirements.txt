@@ -1,0 +1,3 @@
+gradio>=5.0
+gradio-leaderboard>=0.0.14
+pandas>=2.1

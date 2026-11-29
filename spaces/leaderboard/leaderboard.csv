@@ -1,0 +1,13 @@
+model,category,task,n_params,cross_session_ba,loso_ba,alpha_mean,pct_alpha_lt2,identity_frac,erasure_delta,notes
+Riemannian TS (Aligned),classical,BNCI2014_001-LR,254,0.7542,0.6590,,,0.0013,0.0000,OAS cov + unsupervised Riemannian whitening collapses subject_frac from 0.509 -> 0.001
+Riemannian TS (Unaligned),classical,BNCI2014_001-LR,254,0.7431,0.5889,,,0.5091,0.0912,High subject_frac (50.9%); LEACE subject erasure boosts LOSO BA by +9.1 pts
+Riemannian MDM,classical,BNCI2014_001-LR,0,0.7069,0.6382,,,0.5091,0.0912,Zero learned weights; geodesic distance on SPD manifold
+EEGNet (scratch),scratch-dl,BNCI2014_001-LR,2450,0.5917,0.6708,,,0.1519,-0.0060,2.45k params (AdamW) beats frozen 5.8M LaBraM by +9.0 pts on LOSO
+LaBraM (Spatial patch probe),eeg-fm,BNCI2014_001-LR,5819936,0.5972,0.5806,3.76,4.2,0.0630,0.0173,0.1mV scaling + active spatial patch tokens (preserves C3/C4 lateralization)
+LaBraM (CLS probe),eeg-fm,BNCI2014_001-LR,5819936,0.5111,0.5312,3.76,4.2,0.1682,0.0303,Global CLS collapses spatial lateralization & mixes 11 padded zero-patches
+LUNA,eeg-fm,BNCI2014_001-LR,40500000,,,3.93,10.4,,,PulpBio/LUNA (60k+ hrs); probe run welcome via recipes/README.md
+REVE,eeg-fm,BNCI2014_001-LR,69200000,,,3.61,5.6,,,brain-bzh/reve-base (gated RUA; 60k hrs / 25k subjects)
+CBraMod,eeg-fm,BNCI2014_001-LR,4900000,,,3.32,26.7,,,Moderate LoRA yield (26.7% layers alpha < 2)
+BIOT,eeg-fm,BNCI2014_001-LR,3200000,,,2.48,44.0,,,High LoRA yield (44.0% layers alpha < 2)
+BENDR,eeg-fm,BNCI2014_001-LR,157000000,,,2.10,68.0,,,Largest model (157M) & worst HT-SR conditioning (68.0% layers alpha < 2)
+Chronos (TS-FM),ts-fm,BNCI2014_001-LR,20000000,,,,,,,Generic time-series FM baseline (NeuroAtlas finding; PR welcome)

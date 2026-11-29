@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [master, main, "feat/**"]
+  pull_request:
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install core & test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy scipy scikit-learn pandas matplotlib mne pyriemann statsmodels tabulate jupytext pytest ruff
+          pip install --no-deps "fmscope @ git+https://github.com/Jimmy110101013/fmscope@09885016a00db6c7de0074304c455c50685100c9"
+      - name: Run leaderboard audit gate
+        run: python scripts/validate_leaderboard.py
+      - name: Run pytest suite & Jupytext roundtrip check
+        run: |
+          PYTHONPATH=notebooks:scripts pytest -v
+          jupytext --to ipynb --check "python -m py_compile" notebooks/[0-9]*.py || jupytext --to ipynb notebooks/[0-9]*.py

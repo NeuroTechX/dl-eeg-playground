@@ -1,0 +1,27 @@
+name: audit-gate
+
+# Enforces the playground's hard rule: any model claiming an accuracy score on the
+# leaderboard MUST carry its FMScope identity-leakage numbers (and WeightWatcher α
+# for pretrained Foundation Models >= 100k params).
+
+on:
+  pull_request:
+    paths:
+      - "spaces/leaderboard/leaderboard.csv"
+      - "scripts/validate_leaderboard.py"
+  push:
+    paths:
+      - "spaces/leaderboard/leaderboard.csv"
+      - "scripts/validate_leaderboard.py"
+
+jobs:
+  check-audit-columns:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas
+      - name: Validate leaderboard audit columns
+        run: python scripts/validate_leaderboard.py
